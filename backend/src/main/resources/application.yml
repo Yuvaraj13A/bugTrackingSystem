@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: bugpilot-backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:bugpilot}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER:cygnet}
+    password: ${DB_PASSWORD:cygnet}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+
+app:
+  cors:
+    allowed-origins: ${CLIENT_ORIGIN:http://localhost:3000,http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:604800000}
+    cookie-name: bugpilot_token
+  superadmin:
+    username: ${SUPERADMIN_USERNAME:superadmin}
+    password: ${SUPERADMIN_PASSWORD:superadmin}
+    email: ${SUPERADMIN_EMAIL:rajyuvaraj372@gmail.com}
